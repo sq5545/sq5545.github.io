@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Maytham Alknani's technical portfolio. Explore an IT ticket board and a German vocabulary trainer.">
+<title>Maytham Alknani — Technical Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script src="projects/helpdesk-board.js" defer></script>
+<script src="projects/deutsch-deck.js" defer></script>
+<style>
+body:has(#work:target,#about:target) .welcome{display:none}
+body:not(:has(#work:target,#about:target)) > :is(header,main,footer){display:none}
+.welcome{min-height:100svh;display:grid;place-items:center;padding:clamp(20px,5vw,72px);background:radial-gradient(ellipse at 75% 15%,#203954,transparent 58%),radial-gradient(ellipse at 12% 100%,#1d2550,transparent 54%),#0a0d14}
+.welcome-inner{max-width:980px;width:100%;padding:clamp(25px,6vw,72px);border:1px solid #485b76;border-radius:28px;background:#111825e8;box-shadow:0 28px 95px #02050a88}
+.seal{display:grid;place-items:center;width:68px;height:68px;margin-bottom:26px;border:1px solid #7099ba;border-radius:19px;color:#c1efff;direction:ltr;font-size:1.55rem;font-weight:850;box-shadow:inset 0 0 28px #5ea5ef32}
+.welcome h1{font-size:clamp(2rem,6.2vw,5rem);line-height:1.3;letter-spacing:normal}
+.welcome h1 span{display:block;color:#a9eaff}
+.welcome p{font-size:1.2rem;margin:16px 0 25px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.choices a{display:grid;gap:3px;padding:16px;border:1px solid #516882;border-radius:12px;background:#1a293b;color:#f4f6fb}
+.choices a:hover,.choices a:focus-visible{border-color:#a9eaff;background:#233b56}
+.choices small{color:#ced9e6;font-size:.875rem}
+#work,#about{scroll-margin-top:20px}
+@media(max-width:620px){.choices{grid-template-columns:1fr}.bar nav{gap:12px}}
+</style>
+</head>
+<body>
+<section id="welcome" class="welcome" lang="ar" dir="rtl" aria-labelledby="welcome-title">
+  <div class="welcome-inner">
+    <div class="seal" aria-hidden="true">MA</div>
+    <h1 id="welcome-title">مرحباً بك في الصفحة الخاصة بـ<span>ميثم الكناني</span></h1>
+    <p>شنو تحب تشوف؟</p>
+    <nav aria-label="خيارات الدخول" class="choices">
+      <a href="#work"><strong>المشاريع</strong><small>جرّب المشروعين مباشرة</small></a>
+      <a href="#about"><strong>نبذة عنّي</strong><small>تعرّف على ميثم والبورتفوليو</small></a>
+      <a href="https://github.com/sq5545"><strong>GitHub</strong><small>شوف الحساب والكود</small></a>
+    </nav>
+  </div>
+</section>
+<header class="wrap bar"><a class="brand" href="#welcome" aria-label="Welcome">MA<span>.</span></a><nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="https://github.com/sq5545">GitHub</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<div><h1>Maytham<br>Alknani<span>.</span></h1><p class="intro">Interactive software projects</p><a class="button" href="#work">Explore projects</a></div>
+<div class="art" aria-hidden="true"><div class="orbit"></div><div class="orbit inner"></div><div class="core">MA</div></div>
+</section>
+<section id="work"><div class="section-head"><h2>Selected projects</h2><p>Interactive demos you can use right here.</p></div>
+<div class="grid">
+<article>
+<p class="label">IT SUPPORT</p><h3>Helpdesk Board</h3><p>Log a support request and track it through resolution. Changes are saved in this browser.</p>
+<form id="ticket-form"><label for="ticket">Request title</label><div class="row"><input id="ticket" required maxlength="80" placeholder="e.g. Printer offline"><button>Add</button></div></form>
+<ul id="tickets" aria-live="polite"></ul>
+<p><a href="https://github.com/sq5545/sq5545.github.io/blob/main/projects/helpdesk-board.js">View Helpdesk Board source on GitHub</a></p>
+</article>
+<article>
+<p class="label">LANGUAGE LEARNING</p><h3>Deutsch Deck</h3><p>Practice everyday German with flashcards and English translations.</p>
+<div class="flash" aria-live="polite"><small id="counter"></small><strong id="word"></strong><span id="translation" hidden></span></div>
+<div class="row controls"><button id="flip" type="button" aria-controls="translation" aria-expanded="false">Show meaning</button><button id="next" type="button">Next card</button></div>
+<p><a href="https://github.com/sq5545/sq5545.github.io/blob/main/projects/deutsch-deck.js">View Deutsch Deck source on GitHub</a></p>
+</article>
+</div></section>
+<section id="about" class="about"><h2>About</h2><p>I’m Maytham Alknani. This portfolio brings together two interactive demos, a support-ticket board and a German vocabulary trainer. Each one is available to try in your browser and explore on GitHub.</p></section>
+</main>
+<footer class="wrap bar"><span>Maytham Alknani</span><a href="#welcome">Welcome screen</a></footer>
+</body></html>
